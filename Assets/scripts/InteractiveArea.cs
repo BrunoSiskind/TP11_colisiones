@@ -4,17 +4,23 @@ using UnityEngine;
 
 public class InteractiveArea : MonoBehaviour
 {
-    public ScoreUIManager ScoreUimgr; 
-
-    void OnCollisionEnter(Collision col) 
+    public ScoreUIManager scoreUIMgr;
+    public hp vida;
+    void OnCollisionEnter(Collision col)
     {
-        Debug.Log(col.gameObject.name);
-
-        if(col.gameObject.CompareTag("PickableC")){
-        Destroy(col.gameObject);
-
-        ScoreUimgr.AddPointAndUpdateScore();
+        if(col.gameObject.CompareTag("Pickable"))
+        {
+            Destroy(col.gameObject);
+            scoreUIMgr.AddPointAndUpdateScore();
+        }
+        if(col.gameObject.CompareTag("Damage"))
+        {
+            vida.CambiarVida();
+        }
     }
+    void Start()
+    {
+       
     }
     
 }
